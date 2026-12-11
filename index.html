@@ -32,7 +32,6 @@
             background: #fff;
             margin-bottom: 16px;
         }
-        .print-hint { margin-top: 18px; }
         .toolbar {
             position: sticky;
             top: 0;
@@ -314,7 +313,7 @@
         .left-nav .on { padding: 7px; border-radius: 8px; background: #fff; color: #0b4a3a; font-weight: 700; }
         .status { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e7f4ec; font-weight: 500; }
         @media print {
-            .toolbar, .print-hint { display: none !important; }
+            .toolbar { display: none !important; }
             body { background: #fff; }
             .page { max-width: none; padding: 0; }
             .cover { break-after: page; }
@@ -346,8 +345,6 @@
                 <div>portal.growsport.ie</div>
             </div>
         </header>
-
-        <p class="muted print-hint">Click <strong>Save as PDF</strong> on the top right.</p>
 
         <h2>Contents</h2>
         <nav class="toc">
