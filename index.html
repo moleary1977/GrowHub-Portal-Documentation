@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GrowHub Portal Documentation</title>
+    <style>
+        :root {
+            --brand: #1b7a5c;
+            --brand-dark: #0b4a3a;
+            --ink: #21362e;
+            --muted: #5d6b64;
+            --line: #d7e3dc;
+            --paper: #f4f7f5;
+            --card: #fff;
+            --red: #c0392b;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font: 16px/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .cover-logo {
+            height: 52px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 16px;
+        }
+        .print-hint { margin-top: 18px; }
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 22px;
+            background: linear-gradient(160deg, #1b7a5c 0%, #0b4a3a 100%);
+            color: #fff;
+        }
+        .toolbar strong { font-size: 14px; letter-spacing: 0.02em; }
+        .toolbar button, .toolbar a {
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 14px;
+            background: #fff;
+            color: #102923;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .page {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 22px 72px;
+        }
+        .cover {
+            padding: 48px 40px 40px;
+            border-radius: 22px;
+            background: linear-gradient(160deg, #1b7a5c 0%, #0b4a3a 100%);
+            color: #fff;
+            box-shadow: 0 16px 36px rgba(16, 41, 35, 0.12);
+        }
+        .cover p { margin: 0 0 10px; opacity: 0.85; }
+        .cover h1 { margin: 0 0 12px; font-size: 38px; line-height: 1.15; }
+        .cover .lede { max-width: 36em; font-size: 18px; opacity: 0.92; }
+        .meta {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            font-size: 14px;
+        }
+        h2 {
+            margin: 42px 0 12px;
+            padding-top: 8px;
+            color: var(--brand-dark);
+            font-size: 26px;
+        }
+        h3 { margin: 26px 0 8px; font-size: 19px; }
+        h4 { margin: 18px 0 6px; font-size: 16px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 14px; padding-left: 22px; }
+        li { margin: 0 0 6px; }
+        a { color: var(--brand-dark); }
+        .toc {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 32px;
+            padding: 22px 24px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card);
+        }
+        .toc a { text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        .note, .callout {
+            padding: 14px 16px;
+            border: 1px solid #cfe3d6;
+            border-radius: 12px;
+            background: #e7f4ec;
+        }
+        .callout { border-left: 5px solid var(--brand); }
+        .muted { color: var(--muted); }
+        .pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #e7f4ec;
+            color: var(--brand-dark);
+            font-size: 12px;
+            font-weight: 650;
+        }
+        .pill.is-red { background: #fdecea; color: #8a1f16; }
+        .pill.is-grey { background: #eef1f0; color: #5d6b64; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 0 18px;
+            background: var(--card);
+        }
+        th, td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+            font-size: 14px;
+        }
+        th { color: var(--muted); font-size: 12px; }
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 16px 0 8px;
+        }
+        .flow div {
+            padding: 12px 12px 10px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-size: 13px;
+        }
+        .flow strong { display: block; margin-bottom: 4px; color: var(--brand-dark); }
+        .flow-arrow {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--brand);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+        figure {
+            margin: 16px 0 22px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .screen {
+            overflow: hidden;
+            border: 1px solid #c5d2cb;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 10px 24px rgba(16, 41, 35, 0.08);
+        }
+        figure img.shot {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #c5d2cb;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(16, 41, 35, 0.08);
+            background: #fff;
+        }
+        .chrome {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            padding: 8px 12px;
+            background: #eef3f0;
+            border-bottom: 1px solid var(--line);
+            color: #6f7b75;
+            font-size: 12px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #c9d4ce; }
+        .app {
+            display: grid;
+            grid-template-columns: 168px 1fr;
+            min-height: 240px;
+        }
+        .side {
+            padding: 14px 12px;
+            background: linear-gradient(180deg, #0f5a44, #0b4a3a);
+            color: #d7efe4;
+            font-size: 12px;
+        }
+        .side .brand { margin: 0 0 14px; color: #fff; font-weight: 750; }
+        .side a {
+            display: block;
+            margin: 0 0 6px;
+            color: inherit;
+            text-decoration: none;
+        }
+        .side .on { color: #fff; font-weight: 700; }
+        .main { padding: 14px 16px 16px; background: #f7faf8; }
+        .kicker { margin: 0; color: var(--brand); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+        .main h5 { margin: 2px 0 10px; font-size: 18px; }
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .card {
+            padding: 10px;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid var(--line);
+            box-shadow: 0 1px 0 rgba(16,41,35,0.03);
+        }
+        .card.has-top { background: linear-gradient(#1a775a, #1b795b) top / 100% 5px no-repeat, #fff; }
+        .label { margin: 0; color: var(--muted); font-size: 11px; font-weight: 700; }
+        .count { margin: 2px 0 0; font-size: 22px; font-weight: 750; }
+        .tiny { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+        .filters {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr auto;
+            gap: 8px;
+            margin: 0 0 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: linear-gradient(160deg, #1b7a5c 0%, #0b4a3a 100%);
+            color: #fff;
+        }
+        .filters label { display: block; font-size: 10px; }
+        .filters span, .filters .fake {
+            display: block;
+            margin-top: 3px;
+            padding: 7px 8px;
+            border-radius: 8px;
+            background: #fff;
+            color: #21362e;
+            font-size: 12px;
+        }
+        .filters button {
+            align-self: end;
+            padding: 8px 10px;
+            border: 0;
+            border-radius: 8px;
+            background: #fff;
+            color: #102923;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 10px;
+            border-bottom: 1px solid #eef1f0;
+            background: #fff;
+            font-size: 12px;
+        }
+        .row:nth-child(even) { background: #f5f5f5; }
+        .row .status, .row .pill { white-space: nowrap; font-size: 11px; }
+        .wizard {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            min-height: 210px;
+            border: 1px solid #aeb3b0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .items { padding: 10px; background: #e7f4ec; font-size: 12px; }
+        .items .on {
+            padding: 7px;
+            border-radius: 8px;
+            background: #fff;
+            font-weight: 700;
+        }
+        .panel { padding: 12px; }
+        .tabs { display: flex; gap: 6px; margin: 0 0 8px; font-size: 11px; }
+        .tabs span { padding: 4px 8px; border-radius: 999px; background: #e7f4ec; }
+        .tabs .on { background: var(--brand); color: #fff; }
+        .field { margin: 0 0 8px; }
+        .field label { display: block; margin-bottom: 3px; font-size: 12px; font-weight: 650; }
+        .field b {
+            display: block;
+            height: 32px;
+            border: 1px solid #d3dfd4;
+            border-radius: 8px;
+            background: #f8f8f8;
+        }
+        .actions { display: flex; gap: 6px; margin: 0 0 10px; }
+        .btn {
+            padding: 6px 9px;
+            border-radius: 8px;
+            border: 1px solid #d3dfd4;
+            background: #fff;
+            font-size: 11px;
+            font-weight: 650;
+        }
+        .btn.green { background: var(--brand); border-color: var(--brand); color: #fff; }
+        .split { display: grid; grid-template-columns: 180px 1fr; min-height: 180px; }
+        .left-nav { padding: 10px; background: #0f5a44; color: #d7efe4; font-size: 12px; }
+        .left-nav .on { padding: 7px; border-radius: 8px; background: #fff; color: #0b4a3a; font-weight: 700; }
+        .status { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e7f4ec; font-weight: 500; }
+        @media print {
+            .toolbar, .print-hint { display: none !important; }
+            body { background: #fff; }
+            .page { max-width: none; padding: 0; }
+            .cover { break-after: page; }
+            h2 { break-after: avoid; }
+            figure, table, .flow, .callout { break-inside: avoid; }
+            a { color: inherit; text-decoration: none; }
+            @page { size: A4; margin: 14mm 12mm 16mm; }
+        }
+        @media (max-width: 800px) {
+            .toc, .flow, .cards, .app, .wizard, .split, .filters { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <strong>GrowHub Portal Documentation</strong>
+        <div>
+            <button type="button" onclick="window.print()">Save as PDF</button>
+        </div>
+    </div>
+
+    <div class="page">
+        <header class="cover">
+            <img class="cover-logo" src="assets/hab-logo.png" alt="HUB by Grow Sport">
+            <p>GrowHub Portal Documentation</p>
+            <h1>How the system works</h1>
+            <p class="lede">A walkthrough of the admin area and the club area, with extra detail on form templates, schemes, rounds, and how a new application is assigned to a club.</p>
+            <div class="meta">
+                <div>Prepared for Grow Sport</div>
+                <div>11 December 2026</div>
+                <div>portal.growsport.ie</div>
+            </div>
+        </header>
+
+        <p class="muted print-hint">Open this file in Chrome or Edge and click <strong>Save as PDF</strong>. In the print dialog choose Save as PDF, A4, and turn on Background graphics so the green screens print in colour.</p>
+
+        <h2>Contents</h2>
+        <nav class="toc">
+            <div>
+                <p><strong>Overview</strong></p>
+                <p><a href="#two-areas">1. Two areas of the portal</a></p>
+                <p><a href="#chain">2. Templates, schemes, rounds and clubs</a></p>
+                <p><strong>Admin area</strong></p>
+                <p><a href="#admin-dash">3. Dashboard</a></p>
+                <p><a href="#admin-queue">4. Needs attention</a></p>
+                <p><a href="#admin-clubs">5. Clubs</a></p>
+                <p><a href="#admin-apps">6. Applications</a></p>
+                <p><a href="#admin-admins">7. Settings: Admins</a></p>
+                <p><a href="#admin-notify">8. Settings: Notifications</a></p>
+            </div>
+            <div>
+                <p><strong>Admin settings continued</strong></p>
+                <p><a href="#admin-schemes">9. Settings: Schemes and rounds</a></p>
+                <p><a href="#admin-templates">10. Settings: Form templates</a></p>
+                <p><a href="#admin-email">11. Settings: Email templates</a></p>
+                <p><strong>Club area</strong></p>
+                <p><a href="#club-dash">12. Dashboard</a></p>
+                <p><a href="#club-apps">13. Applications</a></p>
+                <p><a href="#club-queue">14. Needs attention</a></p>
+                <p><a href="#club-settings">15. Settings</a></p>
+                <p><a href="#club-docs">16. Documents</a></p>
+                <p><a href="#club-previous">17. Previous applications and activity</a></p>
+            </div>
+        </nav>
+
+        <h2 id="two-areas">1. Two areas of the portal</h2>
+        <p>There is no public registration. Grow Sport invites clubs. Each person signs in to one of two experiences:</p>
+        <ul>
+            <li><strong>Admin area</strong> for Grow Sport staff. Menu: Dashboard, Needs attention, Clubs, Applications, Activity, Settings.</li>
+            <li><strong>Club area</strong> for the club login. Menu: Dashboard, Applications, Needs attention, Settings, Documents, Previous applications, Activity.</li>
+        </ul>
+        <p>Admins can open a club application and see the same form the club sees, then add comments, files and status changes on top of it.</p>
+
+        <h2 id="chain">2. Templates, schemes, rounds and clubs</h2>
+        <p>This is the core of the system. A club never “picks a form”. Grow Sport sets up the form once, hangs it on a funding scheme (and optionally a round), then assigns that scheme and round to the club. The club then sees a new application.</p>
+
+        <div class="flow">
+            <div><strong>1. Form template</strong>Master Template, or a duplicate made for a specific funder.</div>
+            <div><strong>2. Scheme</strong>The funding programme, for example LEADER or Sport Ireland.</div>
+            <div><strong>3. Round</strong>A timed window on that scheme, with opening date and deadline.</div>
+            <div><strong>4. Club application</strong>Created when an admin assigns the scheme and round to the club.</div>
+        </div>
+        <p class="flow-arrow">TEMPLATE → SCHEME / ROUND → ASSIGN TO CLUB → NEW APPLICATION</p>
+
+        <div class="callout">
+            <strong>How the template is chosen</strong>
+            <ul>
+                <li>If a <em>round</em> has its own template, that template is used.</li>
+                <li>Otherwise the <em>scheme</em> template is used for every round in that scheme.</li>
+                <li>Otherwise the <strong>Master Template</strong> is used.</li>
+                <li><strong>CSFF</strong> is the exception: it still clones the club’s Master Application rather than using a generic template. Assigning a CSFF round copies that club’s Master Application instead: answers, uploaded files, and the original master form layout. It becomes a new CSFF application (status Not started, with that round’s deadline), but the content is a clone of what the club already has on Master Application.</li>
+            </ul>
+            Editing a template later does not rewrite forms already assigned. The club keeps a snapshot of the form as it was on the day it was assigned.
+        </div>
+
+        <p>When an admin assigns a scheme and round, the new application starts as <span class="pill">Not started</span> at 0% complete. The club is emailed and an item appears in Needs attention.</p>
+
+        <h2 id="admin-dash">3. Admin dashboard</h2>
+        <p>The admin dashboard is the Hub home: application counts by status, round deadlines, items flagged, comments waiting on Grow Sport or on a club, and average % complete.</p>
+        <p><strong>Items not activated</strong> sits in a red-flagged card. It lists clubs that have been invited but have not set a password yet, in two tabs: 0-14 days, and over 14 days. This is the place to see invites that still need a follow-up.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-dashboard.jpg" alt="Admin dashboard showing applications by status, round deadlines, items flagged, Items not activated, and email notifications">
+            <figcaption>Figure 1. Admin dashboard, including Items not activated for clubs that have not set a password.</figcaption>
+        </figure>
+
+        <h2 id="admin-queue">4. Admin Needs attention</h2>
+        <p>Needs attention is a work queue, not a history. The left menu switches between four lists:</p>
+        <ul>
+            <li><strong>Awaiting Grow Sport</strong> - open comments where the club has replied and Grow Sport needs to respond.</li>
+            <li><strong>Awaiting club</strong> - comments waiting on the club.</li>
+            <li><strong>Items flagged</strong> - submissions for review, restore requests, follow-up after changes requested, duplicate files, and old bank statements.</li>
+            <li><strong>Deadline inside 14 days</strong> - rounds closing soon, for clubs the viewer can see.</li>
+        </ul>
+        <p>Unread items show a red dot. Opening an item marks it as read. For Items flagged, <strong>Mark as done</strong> hides the item for that admin until the same issue happens again (for example the club resubmits). Changing the application status also takes a “Submitted to Grow Sport” flag off the list.</p>
+        <p>Owners can filter the queue by consultant.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-needs-attention.jpg" alt="Admin Needs attention showing Items flagged, Mark as done, Open application, and filter by consultant">
+            <figcaption>Figure 2. Admin Needs attention. Items flagged can be opened or marked as done. Unread items show a red dot. Owners can filter by consultant.</figcaption>
+        </figure>
+
+        <h2 id="admin-clubs">5. Clubs</h2>
+        <p>Clubs are added by Grow Sport. The list can be searched by name and filtered by county, sport, tier, scheme, login status and consultant. Rows are zebra-striped. Clubs that have not activated show how many days it has been since the invite email.</p>
+        <p>Click a club name to open the club record. <strong>Edit</strong> is where contacts, crest, notes and applications are managed. The Applications panel on Edit club is how a scheme and round are assigned:</p>
+        <ol>
+            <li>Choose a scheme from the searchable list.</li>
+            <li>Choose a round for that scheme (deadline is shown).</li>
+            <li>Click Assign application.</li>
+        </ol>
+        <p>That creates a new application on the club. Non-CSFF schemes use the form template resolved for that scheme or round. CSFF clones the club Master Application.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-clubs.jpg" alt="Clubs list with search and filters for county, sport, tier, scheme, status and consultant">
+            <figcaption>Figure 3. Clubs list with search and filters. Login status is a pill so it is not mistaken for a link. Clubs that have not activated show the invite date and how many days ago.</figcaption>
+        </figure>
+
+        <figure>
+            <img class="shot" src="assets/admin-assign-application.jpg" alt="Edit club Applications panel with scheme and round dropdowns and Assign application">
+            <figcaption>Figure 4. Assigning a scheme and round on Edit club creates a new application. Existing applications for the club are listed underneath.</figcaption>
+        </figure>
+
+        <h2 id="admin-apps">6. Applications</h2>
+        <p>The applications list uses the same search and filter bar as Clubs (name, county, sport, scheme, status, consultant). Status values are pills. <strong>View Archives</strong> opens archived applications; from there <strong>View Applications</strong> returns to the live list.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-applications.jpg" alt="Applications list with search and filters, status pills, View Archives and Review">
+            <figcaption>Figure 5. Applications search. Filter by club, scheme, status and consultant. View Archives shows forms that have been archived.</figcaption>
+        </figure>
+        <p>Opening an application shows the club crest and name small above the heading. The form itself is the club form: section tabs across the top, items in the left green menu, and one item’s fields on the right.</p>
+        <p>Admins can:</p>
+        <ul>
+            <li>Fill the same fields the club fills.</li>
+            <li>Leave <strong>General Feedback</strong> in a threaded popup, with bold and file uploads.</li>
+            <li>Leave <strong>item-specific comments</strong> on a left-nav item. Both sides can reply. Admins can attach files.</li>
+            <li>Change status from <strong>Edit status</strong>.</li>
+            <li>Download a zip of files, or archive the application (not the Master Application).</li>
+        </ul>
+
+        <h4>Application statuses</h4>
+        <table>
+            <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+            <tbody>
+                <tr><td>Not started</td><td>Assigned, club has not begun. Completes at 0%.</td></tr>
+                <tr><td>In progress</td><td>Club or admin has started filling the form.</td></tr>
+                <tr><td>Submitted to Grow Sport</td><td>Club has submitted for Grow Sport review. Form is locked for the club.</td></tr>
+                <tr><td>Changes requested</td><td>Grow Sport has asked the club to update the form. Club can edit again.</td></tr>
+                <tr><td>Completed - ready to submit</td><td>Grow Sport is satisfied and ready to send it to the funder.</td></tr>
+                <tr><td>Submitted to funder</td><td>The pack has gone to the funder.</td></tr>
+                <tr><td>Funder - Awarded / Partial / Declined</td><td>Outcome from the funder.</td></tr>
+            </tbody>
+        </table>
+
+        <figure>
+            <img class="shot" src="assets/admin-application-form.jpg" alt="Admin view of a club application with section tabs, item list, General Feedback, Edit status and Comments and Notes">
+            <figcaption>Figure 6. Admin view of a club application: same form layout as the club, plus General Feedback, Edit status, Download Zip, and Comments &amp; Notes on each item.</figcaption>
+        </figure>
+
+        <figure>
+            <img class="shot" src="assets/admin-general-feedback.png" alt="General Feedback popup with threaded comments, replies and an attached file">
+            <figcaption>Figure 7. General Feedback is a thread. Admins can reply, delete comments, and attach files. Item comments (Comments &amp; Notes) work the same way on a left-nav item.</figcaption>
+        </figure>
+
+        <h2 id="admin-admins">7. Settings: Admins</h2>
+        <p>Owners manage Grow Sport users. There is no self-signup. Roles:</p>
+        <table>
+            <thead><tr><th>Role</th><th>Access</th></tr></thead>
+            <tbody>
+                <tr><td>Owner</td><td>Manages admins, rounds, templates, and applications.</td></tr>
+                <tr><td>Consultant</td><td>Manages applications for assigned clubs. Can use form templates. Cannot manage the admin list.</td></tr>
+                <tr><td>Read-only</td><td>Can view, including templates, but cannot change records.</td></tr>
+            </tbody>
+        </table>
+        <p>All admins share the same templates. Consultants only see clubs and applications assigned to them, unless they are an owner viewing everything.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-admins.jpg" alt="Admins list showing Owner and Read-only users, Add admin, Edit profile and Resend">
+            <figcaption>Figure 8. Multiple Grow Sport users, each with a role. There is no self-signup. Owners add admins and can resend invites that have not been activated.</figcaption>
+        </figure>
+
+        <h2 id="admin-notify">8. Settings: Notifications</h2>
+        <p>Each admin chooses whether to receive email, then which clubs and applications they want mail for. <strong>Custom Notification Settings</strong> lists clubs with a crest, an “all applications” checkbox, and one checkbox per application. Ticking or unticking a child checkbox keeps the parent in sync.</p>
+        <p>The portal still shows Needs attention even if email is off.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-notifications.jpg" alt="Notifications settings with Send me email notifications and per-club application checkboxes">
+            <figcaption>Figure 9. Each admin picks clubs and applications for email. Leave a club on to hear about all of its applications, or switch off one application at a time.</figcaption>
+        </figure>
+
+        <h2 id="admin-schemes">9. Settings: Schemes and rounds</h2>
+        <p>A <strong>scheme</strong> is the funding programme. A <strong>round</strong> is a dated window on that scheme (opening date, deadline, open or closed). There can be many schemes and many rounds on each scheme.</p>
+        <p>Rounds sort by deadline descending by default. The list can sort by deadline or opening date, ascending or descending. Closed rounds show as a grey pill on the same line as Edit.</p>
+        <p>A scheme can have a default form template. A round can have its own template, which overrides the scheme template for that round only. CSFF does not use these generic templates.</p>
+        <p>From a scheme or round page, Grow Sport can also assign that scheme/round to a club, which is the same action as Assign application on Edit club.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-rounds.jpg" alt="Rounds list with search, scheme and status filters, sort by deadline, Open pills and Edit">
+            <figcaption>Figure 10. Rounds list: year and scheme on one line, with Open or Closed as a pill. Search, filter and sort by deadline or opening date. There can be many rounds on each scheme.</figcaption>
+        </figure>
+
+        <h2 id="admin-templates">10. Settings: Form templates</h2>
+        <p>Form Templates is where Grow Sport designs the application the club will fill. All admins see the same list. Read-only admins can view, not edit.</p>
+
+        <h3>Master Template and duplicates</h3>
+        <p>There is one <strong>Master Template</strong>. It is the default form for every scheme except CSFF. Use <strong>Duplicate</strong> to make a named copy (for example a LEADER form). Duplicate keeps the sections, items and fields. Then assign that copy to a scheme or to a round.</p>
+        <p>The Master Template itself can still be edited. Changes apply to <em>new</em> assignments that use it. Existing club applications keep their snapshot.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-templates.jpg" alt="Form Templates list with Master Template, duplicates, Preview, Edit, Duplicate and Delete">
+            <figcaption>Figure 11. Form Templates list. Duplicate the Master Template, then assign the copy to a scheme or round. The Master Template cannot be deleted.</figcaption>
+        </figure>
+
+        <h3>Sections, items and fields</h3>
+        <p>A live application is three levels deep:</p>
+        <ol>
+            <li><strong>Section</strong> - the tabs along the top of the form (Grant Snapshot, Organisation Details, Documents Checklist, and so on).</li>
+            <li><strong>Item</strong> - the green links on the left. One heading, several fields grouped under it.</li>
+            <li><strong>Field</strong> - the actual question: short text, date, yes/no, choice, repeating table, file upload, instruction, and so on.</li>
+        </ol>
+        <p>On Edit template, sections appear as tabs (the same order as the club form). Items appear in the left menu. Clicking an item shows its fields on the right. Fields that are not in an item sit under <strong>Ungrouped</strong> at the bottom.</p>
+        <p>You can:</p>
+        <ul>
+            <li>Add, rename, include/exclude, or mark a section as admin-only. Admin-only sections are hidden from the club completely; admins still see and fill them.</li>
+            <li>Add an item with a heading, then add fields into it.</li>
+            <li>Edit a field’s type, required flag, help text, choices, or table columns.</li>
+            <li>Bulk-select fields and move them to another item.</li>
+            <li>Delete empty items. Empty items are not shown on the live form.</li>
+        </ul>
+        <p>Older applications that were assigned before items were grouped still show one left-nav link per field until an admin regroups the template and assigns a new application. Existing snapshots are not rewritten.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-edit-template.jpg" alt="Edit template with section tabs, items, Add item, and Move selected fields">
+            <figcaption>Figure 12. Edit template: section tabs, item list on the left, fields for the selected item on the right. Select fields and move them to a different item. Changes apply to new assignments that use this template.</figcaption>
+        </figure>
+
+        <h3>Assigning a template to a scheme or round</h3>
+        <p>On Edit template, <strong>Assign to schemes and rounds</strong> has two dropdowns: a searchable scheme, then a round list. The round list starts at <strong>All</strong>. All means this template is the default for every round in that scheme. Choosing one round applies the template only to that round (and overrides the scheme default).</p>
+        <p><strong>Assigned To</strong> lists current links, for example “LEADER · All rounds” or “LEADER · 2026”, each with Remove.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-assign-template.jpg" alt="Assign to schemes and rounds popup with scheme, round, Save assignment and Assigned To">
+            <figcaption>Figure 13. Hang a template on a scheme (all rounds) or on one round. That template is then used when the scheme and round are assigned to a club. CSFF still uses the club Master Application.</figcaption>
+        </figure>
+
+        <h3>From template to club application</h3>
+        <ol>
+            <li>Duplicate the Master Template if the funder needs a different form.</li>
+            <li>Edit sections, items and fields. Preview Template shows the club view; changes there are not saved.</li>
+            <li>Assign the template to a scheme (all rounds) or to one round.</li>
+            <li>On Clubs, assign that scheme and round to the club.</li>
+            <li>The club receives a new application, an email, and a Needs attention item. Status is Not started, 0% complete.</li>
+        </ol>
+
+        <h2 id="admin-email">11. Settings: Email templates</h2>
+        <p>Four emails can be edited. The left menu switches between them. Merge fields (club name, consultant, deadline, scheme) insert as green chips.</p>
+        <table>
+            <thead><tr><th>Template</th><th>When it is sent</th></tr></thead>
+            <tbody>
+                <tr><td>Activation</td><td>When a club is invited, or the invite is resent. Reminders also go at 3 and 7 days if they have not activated.</td></tr>
+                <tr><td>Feedback sent</td><td>When Grow Sport emails feedback on an application.</td></tr>
+                <tr><td>Reopened</td><td>When status changes so the club can work on the form again.</td></tr>
+                <tr><td>Application assigned</td><td>When Grow Sport assigns a scheme or form to a club.</td></tr>
+            </tbody>
+        </table>
+        <p>Each admin’s notification settings still control whether they receive mail. The club email for assignment respects the club’s own notification preferences.</p>
+
+        <figure>
+            <img class="shot" src="assets/admin-email-templates.jpg" alt="Email Templates with Activation, Feedback sent, Reopened, Application assigned, and merge field chips">
+            <figcaption>Figure 14. Email templates. Switch templates in the left menu. Merge fields insert as green chips. The email button (for example Set password) is added automatically.</figcaption>
+        </figure>
+
+        <h2 id="club-dash">12. Club dashboard</h2>
+        <p>The club home is titled with a greeting. The subtitle is “Track and manage your funding applications.” Three top cards summarise what needs action, the next step, and Grow Sport comments. Assigned applications are listed underneath, with scheme, round and deadline where set.</p>
+
+        <figure>
+            <img class="shot" src="assets/club-dashboard.jpg" alt="Club dashboard with Needs your action, Next step, Grow Sport comments, and assigned applications">
+            <figcaption>Figure 15. Club dashboard: action cards, assigned applications with scheme, round and deadline, consultant details, and email notifications.</figcaption>
+        </figure>
+
+        <h2 id="club-apps">13. Club applications</h2>
+        <p>A club can have several applications at once: the Master Application, plus any scheme applications Grow Sport has assigned. Each row shows the scheme and round, status, and a countdown when a deadline is set.</p>
+        <p>The form uses section tabs, a left item list, and one item at a time. Required fields show a red asterisk. Completeness is by item: a section turns complete when all of its items are complete. File fields can be uploaded from the device or chosen from the document library.</p>
+        <p>When the club is ready they submit for Grow Sport review. If Grow Sport asks for changes, status becomes Changes requested and the club can edit again.</p>
+        <p><strong>Archive</strong> is an orange action on the applications list (not on the Master Application). Archiving sends the form to Previous applications. The club can ask Grow Sport to restore or clone it; Grow Sport chooses the scheme and round if the original round has closed.</p>
+
+        <figure>
+            <img class="shot" src="assets/club-applications.jpg" alt="Club Applications with Master Application and assigned applications, Archive and Open">
+            <figcaption>Figure 16. A club can have several applications. Master Application stays separate. Grow Sport assigns scheme and round. Archive (not on Master Application) moves a form to Previous applications.</figcaption>
+        </figure>
+
+        <h2 id="club-queue">14. Club Needs attention</h2>
+        <p>The club queue uses the same layout as admin, with copy aimed at the club: awaiting a Grow Sport reply, items flagged (new assignment, changes requested, status changes), and deadlines. Mark as done hides a flagged item for that club until the issue happens again.</p>
+
+        <h2 id="club-settings">15. Club settings</h2>
+        <h3>Edit profile</h3>
+        <p>Club name, contact details, crest upload, and password change. Crest uses the same upload control as elsewhere, without “Choose from library”. If they cannot remember the current password, they can request a reset email from under the current password field.</p>
+        <h3>Notifications</h3>
+        <p>The club chooses whether to receive email about their applications. Turning mail off does not hide Needs attention in the portal.</p>
+
+        <h2 id="club-docs">16. Documents</h2>
+        <p>Documents is the club library, laid out like Email templates: categories on the left, files on the right. Files can be previewed (PDF and images) and removed from the library without removing copies already attached to an application.</p>
+        <p>Inside an application, a file field offers:</p>
+        <ul>
+            <li><strong>Upload from this device</strong></li>
+            <li><strong>Choose from library</strong> - a searchable popup of files already stored, including an Other documents list.</li>
+        </ul>
+        <p>Choosing a library file copies it onto that application field. The library original stays in Documents.</p>
+
+        <figure>
+            <img class="shot" src="assets/club-documents.jpg" alt="Document library with categories, Preview, Download and Remove">
+            <figcaption>Figure 17. The document library. Categories on the left, files on the right. Preview opens PDFs and images. Removing a library file does not remove copies already attached to an application.</figcaption>
+        </figure>
+
+        <figure>
+            <img class="shot" src="assets/club-file-upload.jpg" alt="Application file field with Upload from this device and Choose from library">
+            <figcaption>Figure 18. On an application file field the club can upload from this device or choose from the document library. Existing files can be previewed.</figcaption>
+        </figure>
+
+        <figure>
+            <img class="shot" src="assets/club-library-picker.png" alt="Choose from your document library popup with search and Use this file">
+            <figcaption>Figure 19. Choose from library. Search by file name, then Use this file. Using a file here does not remove it from the library.</figcaption>
+        </figure>
+
+        <h2 id="club-previous">17. Previous applications and activity</h2>
+        <p><strong>Previous applications</strong> holds archived forms for the club. From here the club can request restore or clone. Grow Sport is notified in Needs attention and by email, and decides the scheme and round if needed.</p>
+        <p><strong>Activity</strong> is a brief log of what changed on the club’s applications. It is a history, not a to-do list.</p>
+
+        <h2>What to remember</h2>
+        <ol>
+            <li>Design the form in Form Templates. Duplicate the Master Template when a funder needs a different form.</li>
+            <li>Hang that template on a scheme (all rounds) or on one round.</li>
+            <li>Assign the scheme and round to the club. That creates the application the club fills in.</li>
+            <li>CSFF still clones the club Master Application.</li>
+            <li>Admins review on the same form, with general and item comments, file uploads, and a set of statuses through to funder outcome.</li>
+        </ol>
+        <p class="muted">This guide covers the main paths in the Grow Sport Hub. It is not a field-by-field specification of every template question.</p>
+    </div>
+</body>
+</html>
