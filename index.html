@@ -395,7 +395,7 @@
         <p>This is the core of the system. A club never “picks a form”. Grow Sport sets up the form once, hangs it on a funding scheme (and optionally a round), then assigns that scheme and round to the club. The club then sees a new application.</p>
 
         <div class="flow">
-            <div><strong>1. Form template</strong>Master Template, or a duplicate made for a specific funder.</div>
+            <div><strong>1. Form template</strong>Master Template, the CSFF 2026 template, or a duplicate made for another scheme.</div>
             <div><strong>2. Scheme</strong>The funding programme, for example LEADER or Sport Ireland.</div>
             <div><strong>3. Round</strong>A timed window on that scheme, with opening date and deadline.</div>
             <div><strong>4. Club application</strong>Created when an admin assigns the scheme and round to the club.</div>
@@ -407,8 +407,8 @@
             <ul>
                 <li>If a <em>round</em> has its own template, that template is used.</li>
                 <li>Otherwise the <em>scheme</em> template is used for every round in that scheme.</li>
-                <li>Otherwise the <strong>Master Template</strong> is used.</li>
-                <li>CSFF is already set to the <strong>CSFF 2026</strong> template on the CSFF scheme, so every CSFF round uses that form unless a round has its own template. Master Application stays separate and is not cloned.</li>
+                <li>Otherwise the <strong>Master Template</strong> is used. This is the default when a form has no template of its own.</li>
+                <li>CSFF funding projects use the <strong>CSFF 2026</strong> template. That template is already assigned to the CSFF scheme, so CSFF rounds use it. Master Application stays separate and is not cloned.</li>
             </ul>
             Editing a template later does not rewrite forms already assigned. The club keeps a snapshot of the form as it was on the day it was assigned.
         </div>
@@ -448,7 +448,7 @@
             <li>Choose a round for that scheme (deadline is shown).</li>
             <li>Click Assign application.</li>
         </ol>
-        <p>That creates a new application on the club from the form template resolved for that scheme or round. CSFF uses the CSFF 2026 template by default.</p>
+        <p>That creates a new application on the club from the form template resolved for that scheme or round. CSFF funding projects use the CSFF 2026 template. Other schemes use the Master Template unless a different template has been assigned.</p>
 
         <figure>
             <img class="shot" src="assets/admin-clubs.jpg" alt="Clubs list with search and filters for county, sport, tier, scheme, status and consultant">
@@ -530,7 +530,7 @@
         <h2 id="admin-schemes">9. Settings: Schemes and rounds</h2>
         <p>A <strong>scheme</strong> is the funding programme. A <strong>round</strong> is a dated window on that scheme (opening date, deadline, open or closed). There can be many schemes and many rounds on each scheme.</p>
         <p>Rounds sort by deadline descending by default. The list can sort by deadline or opening date, ascending or descending. Closed rounds show as a grey pill on the same line as Edit.</p>
-        <p>A scheme can have a default form template. A round can have its own template, which overrides the scheme template for that round only. The CSFF scheme is set to CSFF 2026.</p>
+        <p>A scheme can have a default form template. A round can have its own template, which overrides the scheme template for that round only. If neither has a template, the Master Template is used. The CSFF scheme is set to the CSFF 2026 template, so CSFF funding projects use that form.</p>
         <p>From a scheme or round page, Grow Sport can also assign that scheme/round to a club, which is the same action as Assign application on Edit club.</p>
 
         <figure>
@@ -541,13 +541,18 @@
         <h2 id="admin-templates">10. Settings: Form templates</h2>
         <p>Form Templates is where Grow Sport designs the application the club will fill. All admins see the same list. Read-only admins can view, not edit.</p>
 
-        <h3>Master Template and duplicates</h3>
-        <p>There is one <strong>Master Template</strong>. It is the default form when a scheme has no template of its own. <strong>CSFF 2026</strong> is a separate template assigned to the CSFF scheme. Use <strong>Duplicate</strong> to make a named copy (for example a LEADER form). Duplicate keeps the sections, items and fields. Then assign that copy to a scheme or to a round.</p>
-        <p>The Master Template itself can still be edited. Changes apply to <em>new</em> assignments that use it. Existing club applications keep their snapshot.</p>
+        <h3>Standard templates and duplicates</h3>
+        <p>There are two standard templates:</p>
+        <ul>
+            <li><strong>Master Template</strong> is used by default when a scheme or round has no template of its own.</li>
+            <li><strong>CSFF 2026</strong> is the CSFF template. It is always used for CSFF funding projects, and is already assigned to the CSFF scheme.</li>
+        </ul>
+        <p>Use <strong>Duplicate</strong> on either standard template to make a named copy for another scheme (for example a LEADER form). Duplicate keeps the sections, items and fields. Then assign that copy to a scheme or to a round.</p>
+        <p>Both standard templates can still be edited. Changes apply to <em>new</em> assignments that use them. Existing club applications keep their snapshot. The Master Template and the CSFF 2026 template stay on the list. Duplicates can be deleted.</p>
 
         <figure>
-            <img class="shot" src="assets/admin-templates.jpg" alt="Form Templates list with Master Template, duplicates, Preview, Edit, Duplicate and Delete">
-            <figcaption>Figure 11. Form Templates list. Duplicate the Master Template, then assign the copy to a scheme or round. The Master Template cannot be deleted.</figcaption>
+            <img class="shot" src="assets/admin-templates.jpg" alt="Form Templates list with Master Template, CSFF 2026, duplicates, Preview, Edit, Duplicate and Delete">
+            <figcaption>Figure 11. Form Templates list. The Master Template and CSFF 2026 are the two standard templates. Duplicate either one, then assign the copy to another scheme or round.</figcaption>
         </figure>
 
         <h3>Sections, items and fields</h3>
@@ -579,12 +584,12 @@
 
         <figure>
             <img class="shot" src="assets/admin-assign-template.jpg" alt="Assign to schemes and rounds popup with scheme, round, Save assignment and Assigned To">
-            <figcaption>Figure 13. Apply that template to a scheme (all rounds) or on one round. That template is then used when the scheme and round are assigned to a club. CSFF 2026 is already applied to the CSFF scheme.</figcaption>
+            <figcaption>Figure 13. Apply that template to a scheme (all rounds) or on one round. That template is then used when the scheme and round are assigned to a club. CSFF 2026 is already applied to the CSFF scheme. Other schemes use the Master Template unless a duplicate or another template is assigned.</figcaption>
         </figure>
 
         <h3>From template to club application</h3>
         <ol>
-            <li>Duplicate the Master Template if the funder needs a different form.</li>
+            <li>Use the Master Template, the CSFF 2026 template, or duplicate either standard template if the funder needs a different form.</li>
             <li>Edit sections, items and fields. Preview Template shows the club view; changes there are not saved.</li>
             <li>Assign the template to a scheme (all rounds) or to one round.</li>
             <li>On Clubs, assign that scheme and round to the club.</li>
@@ -667,10 +672,10 @@
 
         <h2>What to remember</h2>
         <ol>
-            <li>Design the form in Form Templates. Duplicate the Master Template when a funder needs a different form.</li>
+            <li>Design the form in Form Templates. There are two standard templates: Master Template, used when a form has no template of its own, and CSFF 2026, used for CSFF funding projects. Duplicate either one when another scheme needs its own form.</li>
             <li>Apply that template to a scheme (all rounds) or on one round.</li>
             <li>Assign the scheme and round to the club. That creates the application the club fills in.</li>
-            <li>CSFF rounds use the CSFF 2026 template by default. Master Application stays separate.</li>
+            <li>CSFF funding projects use the CSFF 2026 template. Master Application stays separate.</li>
             <li>Admins review on the same form, with general and item comments, file uploads, and a set of statuses through to funder outcome.</li>
         </ol>
         <p class="muted">This guide covers the main paths in the Grow Sport Hub. It is not a field-by-field specification of every template question.</p>
